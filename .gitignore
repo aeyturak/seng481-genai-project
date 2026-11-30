@@ -1,0 +1,40 @@
+# Large datasets (kept on Google Drive, not in Git)
+data/*.jsonl
+data/corpus.jsonl
+data/train.jsonl
+data/test.jsonl
+
+# ChromaDB / vector store artifacts
+chroma_db/
+.chroma/
+*.chroma
+chroma.sqlite3
+
+# LoRA / fine-tuned weights
+*.safetensors
+*.bin
+*.pt
+*.ckpt
+lora_weights/
+adapters/
+checkpoints/
+outputs/
+wandb/
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Secrets
+.env
+*.key
