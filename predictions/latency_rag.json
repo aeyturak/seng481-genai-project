@@ -1,0 +1,12 @@
+{
+  "setup": "rag",
+  "n_questions_this_run": 500,
+  "avg_seconds_per_question": 27.165,
+  "total_minutes": 226.4,
+  "avg_prompt_tokens": 1734.7,
+  "avg_new_tokens": 102.4,
+  "hit_max_new_tokens": 0,
+  "max_new_tokens": 256,
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "model_id": "Qwen/Qwen3-4B-Instruct-2507"
+}
