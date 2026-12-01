@@ -1,0 +1,21 @@
+{
+  "hit@1": 0.938,
+  "hit@3": 0.98,
+  "hit@5": 0.982,
+  "mrr@5": 0.9585,
+  "n_questions": 500,
+  "misses_top5": [
+    "17595200",
+    "15787677",
+    "20064872",
+    "12221908",
+    "10411439",
+    "23831910",
+    "18359123",
+    "18719011",
+    "11570976"
+  ],
+  "embed_model": "BAAI/bge-small-en-v1.5",
+  "top_k": 5,
+  "query_instruction": "Represent this sentence for searching relevant passages: "
+}
