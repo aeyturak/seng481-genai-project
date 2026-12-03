@@ -39,6 +39,14 @@ data/
 └── test.jsonl        # evaluation split
 ```
 
+### Populate the shared folder from Colab
+
+Open the [artifact transfer notebook](notebooks/share_project_artifacts.ipynb) in a CPU runtime. Paste the link to the **personal** project folder and run all cells to preview the transfer. The destination is the shared folder linked above. Review the file list, then enable `copy_files` and rerun the last cell using an account with Editor access. A rerun verifies existing copies and transfers any remaining files.
+
+The notebook keeps existing team inputs and RAG outputs, verifies the frozen splits against the recorded checksums, and publishes the two-epoch LoRA adapter and the pilot’s selected checkpoint with their results. Optimizer state and earlier epoch checkpoints stay in the training folder. The shared pilot supports the selected-checkpoint test on FP16 hardware.
+
+To use the shared folder from the Baseline, RAG, or LoRA notebook, add a shortcut to it in **My Drive** named `PubMedQA_Shared`. Run `%env PUBMEDQA_PROJECT_DIR=/content/drive/MyDrive/PubMedQA_Shared` in a cell before the notebook setup. For experiments that regenerate the frozen data or overwrite published predictions, point this variable at a personal working folder.
+
 ## Repository layout
 
 ```
