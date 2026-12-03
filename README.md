@@ -39,7 +39,7 @@ data/
 └── test.jsonl        # evaluation split
 ```
 
-The shared folder also holds the two-epoch LoRA adapter and the pilot’s selected epoch-5 checkpoint. To verify or repeat the copy from the original training folder, run the [artifact transfer notebook](notebooks/share_project_artifacts.ipynb) in a CPU runtime. It previews the file list before copying and checks the frozen splits against the recorded hashes.
+The shared folder also holds the two-epoch LoRA adapter and the pilot’s selected epoch-5 checkpoint.
 
 ## Repository layout
 
