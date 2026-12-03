@@ -39,13 +39,7 @@ data/
 └── test.jsonl        # evaluation split
 ```
 
-### Populate the shared folder from Colab
-
-Open the [artifact transfer notebook](notebooks/share_project_artifacts.ipynb) in a CPU runtime. Paste the link to the **personal** project folder and run all cells to preview the transfer. The destination is the shared folder linked above. Review the file list, then enable `copy_files` and rerun the last cell using an account with Editor access. A rerun verifies existing copies and transfers any remaining files.
-
-The notebook keeps existing team inputs and RAG outputs, verifies the frozen splits against the recorded checksums, and publishes the two-epoch LoRA adapter and the pilot’s selected checkpoint with their results. Optimizer state and earlier epoch checkpoints stay in the training folder. The shared pilot supports the selected-checkpoint test on FP16 hardware.
-
-To use the shared folder from the Baseline, RAG, or LoRA notebook, add a shortcut to it in **My Drive** named `PubMedQA_Shared`. Run `%env PUBMEDQA_PROJECT_DIR=/content/drive/MyDrive/PubMedQA_Shared` in a cell before the notebook setup. For experiments that regenerate the frozen data or overwrite published predictions, point this variable at a personal working folder.
+The shared folder also holds the two-epoch LoRA adapter and the pilot’s selected epoch-5 checkpoint. To verify or repeat the copy from the original training folder, run the [artifact transfer notebook](notebooks/share_project_artifacts.ipynb) in a CPU runtime. It previews the file list before copying and checks the frozen splits against the recorded hashes.
 
 ## Repository layout
 
@@ -85,7 +79,7 @@ The evaluator matches predictions to `final_decision` in `data/test.jsonl` by `p
 
 ## Running LoRA on Colab
 
-Open `notebooks/03_lora.ipynb` in a Colab GPU runtime and clone the same repository revision into `/content/seng481-genai-project`. Mount Drive when prompted. The notebook expects the frozen `data/train.jsonl` and `data/test.jsonl` under `/content/drive/MyDrive/PubMedQA_Project`. For a different project path, set `PUBMEDQA_PROJECT_DIR` before the first code cell.
+Open `notebooks/03_lora.ipynb` in a Colab GPU runtime and clone the same repository revision into `/content/seng481-genai-project`. Mount Drive when prompted. The default project path is `/content/drive/MyDrive/PubMedQA_Project`. To read the published checkpoint through a My Drive shortcut named `PubMedQA_Shared`, run `%env PUBMEDQA_PROJECT_DIR=/content/drive/MyDrive/PubMedQA_Shared` before the first code cell and select the test run below. Use a personal working folder for new training runs.
 
 | Run | Colab settings before the first code cell | Output |
 |-----|-------------------------------------------|--------|
