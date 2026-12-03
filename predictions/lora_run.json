@@ -1,0 +1,116 @@
+{
+  "predictions_sha256": "33bbf513e2e367b140babd6f6b7df9a4ec13219a2fcb0290e1021036a7a3c034",
+  "training": {
+    "model": {
+      "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+      "system_prompt": "You are a biomedical research assistant. Answer the research question strictly in JSON format with two keys: 'reasoning' (a concise 1-2 sentence explanation) and 'decision' (must be exactly one of: 'yes', 'no', or 'maybe'). Output ONLY valid JSON."
+    },
+    "qlora": {
+      "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "max_seq_length": 3072,
+      "lora": {
+        "r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.0,
+        "bias": "none",
+        "target_modules": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj",
+          "gate_proj",
+          "up_proj",
+          "down_proj"
+        ]
+      },
+      "training": {
+        "learning_rate": 0.0002,
+        "num_train_epochs": 2,
+        "per_device_train_batch_size": 1,
+        "gradient_accumulation_steps": 16,
+        "optim": "adamw_8bit",
+        "weight_decay": 0.01,
+        "lr_scheduler_type": "linear",
+        "warmup_ratio": 0.05,
+        "seed": 42,
+        "data_seed": 42
+      }
+    },
+    "train_sha256": "18cdae50b87d225387d4b1ace3154fb2f973b532837a24c711067dab3af2ad40",
+    "formatted_sha256": "c374af216d539e3fa463ff1340c93ee71e1fd92d5c76267475fe922824d15a1b",
+    "smoke_test": false,
+    "run_id": "fca45a0368f03b2e",
+    "adapter_sha256": "34bad470d7ad299c579dbcfce790cec71bcbb22a96e10c8ddfb75de728f8a715",
+    "steps": 314,
+    "train_loss": 1.5771236920812328,
+    "train_seconds": 1972.544,
+    "peak_cuda_allocated_mib": 11387,
+    "peak_cuda_reserved_mib": 11658,
+    "training_backend": "unsloth",
+    "training_environment": "colab",
+    "compute_dtype": "torch.float16",
+    "gpu": "Tesla T4",
+    "packages": {
+      "torch": "2.14.1+cu130",
+      "transformers": "4.57.6",
+      "peft": "0.22.0",
+      "bitsandbytes": "0.50.2",
+      "accelerate": "1.16.0",
+      "unsloth": "2026.11.13",
+      "datasets": "4.3.0",
+      "trl": "0.22.2"
+    }
+  },
+  "inference": {
+    "adapter": "34bad470d7ad299c579dbcfce790cec71bcbb22a96e10c8ddfb75de728f8a715",
+    "test_sha256": "454552601fa792f33eedb7cc7431718780dad6c28502a60f9705a42d1cab6381",
+    "dtype": "torch.float16",
+    "max_new_tokens": 160,
+    "inference_environment": "colab",
+    "inference_backend": "unsloth",
+    "inference_precision": "16bit",
+    "device": "cuda",
+    "hardware": "Tesla T4",
+    "training_environment": "colab",
+    "training_backend": "unsloth",
+    "predictions": "pred_lora.jsonl",
+    "n_predictions": 500,
+    "n_strict_json": 500,
+    "smoke_test": false,
+    "packages": {
+      "torch": "2.14.1+cu130",
+      "transformers": "4.57.6",
+      "peft": "0.22.0",
+      "unsloth": "2026.11.13"
+    },
+    "metrics": {
+      "file": "/content/drive/MyDrive/PubMedQA_Project/predictions/pred_lora.jsonl",
+      "n_scored": 500,
+      "n_correct": 278,
+      "accuracy": 0.556,
+      "macro_f1": 0.3986,
+      "n_invalid_format": 0,
+      "n_missing_prediction": 0,
+      "n_duplicate_rows": 0,
+      "n_unknown_ids": 0,
+      "n_rows_without_id": 0,
+      "per_class": {
+        "yes": {
+          "yes": 163,
+          "no": 126,
+          "maybe": 3
+        },
+        "no": {
+          "yes": 54,
+          "no": 114
+        },
+        "maybe": {
+          "yes": 22,
+          "no": 17,
+          "maybe": 1
+        }
+      }
+    },
+    "comparison_csv": "comparison-cf9f24aa3dbfeae7.csv"
+  }
+}
