@@ -1,3 +1,7 @@
-# Preserve the SHA-256 recorded by each Colab LoRA run on every checkout.
+# Notebooks are JSON documents: never let Git rewrite their bytes, or every
+# tool that re-serializes them produces phantom 8k-line diffs (and breaks the
+# SHA-256 checksums recorded for prediction files).
+*.ipynb -text json working-tree-encoding=UTF-8
+# Predictions carry recorded SHA-256 hashes; keep them byte-exact across OSes.
 predictions/pred_lora.jsonl text eol=lf
 predictions/lora_pilot/*.jsonl text eol=lf
