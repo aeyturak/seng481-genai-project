@@ -1,0 +1,5 @@
+# Demo application
+streamlit>=1.30
+
+# pandas / numpy are not required by this app, but Streamlit bundles what it needs.
+# The demo reads only JSONL files (standard library) -> no torch, no chromadb.
