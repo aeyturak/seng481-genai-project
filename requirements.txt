@@ -1,0 +1,24 @@
+# Python dependencies for the PubMedQA 4-Setup study.
+#
+# The notebooks run on Google Colab / Kaggle (NVIDIA T4, 16-bit / 4-bit).
+# Versions are pinned to those recorded in the committed run manifests
+# (predictions/lora_run.json, predictions/raft_run.json).
+#
+# Note: the eval/ scripts (eval.py, failure_audit.py) use only the Python
+# standard library and need none of these to run.
+#
+# --- Core inference stack (Baseline / RAG / LoRA / RAFT inference) ---
+torch==2.11.0
+transformers==4.57.6
+
+# --- RAG (Setup 2) ---
+chromadb
+sentence-transformers
+
+# --- Fine-tuning (Setup 3 & 4: LoRA / RAFT) ---
+peft==0.21.2
+bitsandbytes==0.50.2
+accelerate==1.16.0
+trl==0.22.2
+datasets==4.3.0
+unsloth==2026.11.13
