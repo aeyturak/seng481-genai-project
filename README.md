@@ -111,7 +111,7 @@ The shared evaluator scored one prediction per question for each setup on the sa
 | LoRA | 278 | 55.6% | 0.3986 |
 | RAFT | 392 | 78.4% | 0.5563 |
 
-RAFT had the highest exact accuracy of the four setups, gaining 8.4 percentage points over RAG and 40.9 points over the question-only baseline. Its macro-F1 (0.5563) is below RAG's 0.5755, so RAG remains stronger on the rarer `maybe` class. All 500 RAFT outputs were valid JSON. On the 491 questions whose own abstract was in the frozen top-5, accuracy was 79.02%; on the 9 retrieval misses it was 44.44%. [Run manifests and metrics](predictions/raft_run.json)
+RAFT had the highest exact accuracy of the four setups, gaining 8.4 percentage points over RAG and +41.0 points over the question-only baseline. Its macro-F1 (0.5563) is below RAG's 0.5755, so RAG remains stronger on the rarer `maybe` class. All 500 RAFT outputs were valid JSON. On the 491 questions whose own abstract was in the frozen top-5, accuracy was 79.02%; on the 9 retrieval misses it was 44.44%. [Run manifests and metrics](predictions/raft_run.json)
 
 LoRA gained 18.2 percentage points of accuracy over the question-only baseline. All 500 LoRA outputs were valid JSON. LoRA predicted `maybe` four times and correctly identified 1 of the 40 gold `maybe` examples.
 
