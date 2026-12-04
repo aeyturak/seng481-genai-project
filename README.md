@@ -39,8 +39,6 @@ data/
 └── test.jsonl        # evaluation split
 ```
 
-The shared folder also holds the two-epoch LoRA adapter and the pilot’s selected epoch-5 checkpoint.
-
 ## Repository layout
 
 ```
@@ -79,7 +77,7 @@ The evaluator matches predictions to `final_decision` in `data/test.jsonl` by `p
 
 ## Running LoRA on Colab
 
-Open `notebooks/03_lora.ipynb` in a Colab GPU runtime and clone the same repository revision into `/content/seng481-genai-project`. Mount Drive when prompted. The default project path is `/content/drive/MyDrive/PubMedQA_Project`. To read the published checkpoint through a My Drive shortcut named `PubMedQA_Shared`, run `%env PUBMEDQA_PROJECT_DIR=/content/drive/MyDrive/PubMedQA_Shared` before the first code cell and select the test run below. Use a personal working folder for new training runs.
+Open `notebooks/03_lora.ipynb` in a Colab GPU runtime and clone the same repository revision into `/content/seng481-genai-project`. Mount Drive when prompted. The notebook expects the frozen `data/train.jsonl` and `data/test.jsonl` under `/content/drive/MyDrive/PubMedQA_Project`. For a different project path, set `PUBMEDQA_PROJECT_DIR` before the first code cell.
 
 | Run | Colab settings before the first code cell | Output |
 |-----|-------------------------------------------|--------|
@@ -88,6 +86,19 @@ Open `notebooks/03_lora.ipynb` in a Colab GPU runtime and clone the same reposit
 | Selected checkpoint test | Set `%env LORA_PILOT_STAGE=test` and rerun with the same project path, epoch budget, and precision | Frozen test predictions and `test/metrics.json` in the pilot run directory |
 
 Pilot outputs are under `outputs/lora/epoch_pilot/<run-id>/` on Drive. The notebook selects the highest validation macro-F1, breaking ties by accuracy and then by the earliest epoch.
+
+## Running RAFT on Colab
+
+Open `notebooks/04_raft.ipynb` in a Colab GPU runtime. It needs Role 1's frozen `data/train.jsonl`, `data/test.jsonl`, `data/corpus.jsonl` and Role 2's frozen `data/test_retrieved.jsonl` in the shared `PubMedQA_Project` folder; run `02_rag.ipynb` first if the retrieval file is missing. For a different project path, set `%env PUBMEDQA_PROJECT_DIR=...` before the first code cell.
+
+| Run | Colab settings before the first code cell | Output |
+|-----|-------------------------------------------|--------|
+| Benchmark | Use the defaults and run all cells | `predictions/pred_raft.jsonl`, comparison CSV and run manifests on Drive |
+| Smoke test | Set `%env RAFT_SMOKE_TEST=1` and run all cells | One training step and three retrieval-augmented training examples; no test predictions |
+
+The notebook retrieves top-5 abstracts for the 2,500 training questions with the same bge-small / ChromaDB stack as RAG and freezes them in `data/train_retrieved.jsonl`. Each RAFT example packs the question's `oracle_context` abstract from `train.jsonl` with four corpus distractors, shuffled; 15% of examples drop the oracle and use a fifth distractor instead. Training uses the shared `configs/qlora.json` settings (identical to LoRA). Inference reloads the adapter in 16-bit, uses the **frozen** `data/test_retrieved.jsonl` with RAG's context prompt, greedy decoding and a 256-token cap, then scores all available setups with `eval/eval.py`.
+
+Run outputs live under `outputs/raft/<run-id>/` on Drive: `adapter_raft/`, `comparison-<id>.csv`, and `inference-<id>.json` with metrics, hashes and package versions. The completed test results are in the benchmark table below. [Run manifests and metrics](predictions/raft_run.json)
 
 ## Benchmark results
 
@@ -98,6 +109,9 @@ The shared evaluator scored one prediction per question for each setup on the sa
 | Baseline | 187 | 37.4% | 0.3233 |
 | RAG | 350 | 70.0% | 0.5755 |
 | LoRA | 278 | 55.6% | 0.3986 |
+| RAFT | 392 | 78.4% | 0.5563 |
+
+RAFT had the highest exact accuracy of the four setups, gaining 8.4 percentage points over RAG and 40.9 points over the question-only baseline. Its macro-F1 (0.5563) is below RAG's 0.5755, so RAG remains stronger on the rarer `maybe` class. All 500 RAFT outputs were valid JSON. On the 491 questions whose own abstract was in the frozen top-5, accuracy was 79.02%; on the 9 retrieval misses it was 44.44%. [Run manifests and metrics](predictions/raft_run.json)
 
 LoRA gained 18.2 percentage points of accuracy over the question-only baseline. All 500 LoRA outputs were valid JSON. LoRA predicted `maybe` four times and correctly identified 1 of the 40 gold `maybe` examples.
 
@@ -119,7 +133,8 @@ The pilot answered 13 more test questions correctly than the two-epoch LoRA benc
 python eval/eval.py --gold data/test.jsonl \
   --predictions predictions/pred_baseline.jsonl \
   --predictions predictions/pred_rag.jsonl \
-  --predictions predictions/pred_lora.jsonl
+  --predictions predictions/pred_lora.jsonl \
+  --predictions predictions/pred_raft.jsonl
 ```
 
 `--gold` is required when prediction files don't embed a `gold` field (the baseline

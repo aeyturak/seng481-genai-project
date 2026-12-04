@@ -1,0 +1,55 @@
+{
+  "adapter": "fc985e64b061dd828213330f42b736d927ed4009e55bbe38a052b5a21a616de6",
+  "test_retrieved_sha256": "95df42da48210e555be2ba2e0ea8383eb28207a67e67571869c7d4ac1c8966a6",
+  "test_sha256": "454552601fa792f33eedb7cc7431718780dad6c28502a60f9705a42d1cab6381",
+  "dtype": "torch.float16",
+  "max_new_tokens": 256,
+  "temperature": 0.0,
+  "inference_environment": "colab",
+  "inference_backend": "unsloth",
+  "inference_precision": "16bit",
+  "device": "cuda",
+  "hardware": "Tesla T4",
+  "training_environment": "colab",
+  "training_backend": "unsloth",
+  "predictions": "pred_raft.jsonl",
+  "n_predictions": 500,
+  "n_strict_json": 500,
+  "smoke_test": false,
+  "packages": {
+    "torch": "2.11.0+cu130",
+    "transformers": "4.57.6",
+    "peft": "0.21.2",
+    "unsloth": "2026.11.13"
+  },
+  "metrics": {
+    "file": "/kaggle/working/predictions/pred_raft.jsonl",
+    "n_scored": 500,
+    "n_correct": 392,
+    "accuracy": 0.784,
+    "macro_f1": 0.5563,
+    "n_invalid_format": 0,
+    "n_missing_prediction": 0,
+    "n_duplicate_rows": 0,
+    "n_unknown_ids": 0,
+    "n_rows_without_id": 0,
+    "per_class": {
+      "yes": {
+        "yes": 252,
+        "no": 36,
+        "maybe": 4
+      },
+      "no": {
+        "no": 139,
+        "yes": 26,
+        "maybe": 3
+      },
+      "maybe": {
+        "yes": 27,
+        "no": 12,
+        "maybe": 1
+      }
+    }
+  },
+  "comparison_csv": "comparison-c73ce5faed7f1c68.csv"
+}

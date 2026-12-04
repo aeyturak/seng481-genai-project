@@ -1,0 +1,5 @@
+file,n_scored,n_correct,accuracy,macro_f1,n_invalid_format,n_missing_prediction,n_duplicate_rows
+/kaggle/working/seng481-genai-project/predictions/pred_baseline.jsonl,500,187,0.374,0.3233,0,0,0
+/kaggle/working/seng481-genai-project/predictions/pred_rag.jsonl,500,350,0.7,0.5755,0,0,0
+/kaggle/working/seng481-genai-project/predictions/pred_lora.jsonl,500,278,0.556,0.3986,0,0,0
+/kaggle/working/predictions/pred_raft.jsonl,500,392,0.784,0.5563,0,0,0
