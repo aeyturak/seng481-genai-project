@@ -35,6 +35,13 @@ Thumbs.db
 .vscode/
 .idea/
 
+# Demo: large data (Drive-hosted) and regenerable build artifacts are not tracked.
+# The four small pred_*.jsonl ARE tracked so the demo works from a fresh clone.
+demo/demo_data/test.jsonl
+demo/demo_data/test_retrieved.jsonl
+demo/_assets/
+demo/~$*
+
 # Secrets
 .env
 *.key
