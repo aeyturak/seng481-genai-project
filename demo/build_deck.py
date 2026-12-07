@@ -191,12 +191,13 @@ text(s, Inches(0.9), Inches(2.35), Inches(11.6), Inches(1.9),
 text(s, Inches(0.9), Inches(4.55), Inches(11.6), Inches(0.6),
      "A controlled 2 × 2 benchmark of retrieval and parameter-efficient fine-tuning",
      size=18, color=RGBColor(0xC9, 0xD6, 0xE3))
-text(s, Inches(0.9), Inches(5.7), Inches(11.6), Inches(1.0),
+text(s, Inches(0.9), Inches(5.65), Inches(11.6), Inches(0.5),
      "Team P06  ·  Ankara Science University  ·  December 2026",
      size=15, bold=True, color=WHITE)
-text(s, Inches(0.9), Inches(6.15), Inches(11.6), Inches(0.8),
-     "D. Özdil · H. Al Shalal · S. Şahin · Y. A. Turak · E. Alabi · R. Mosleh",
-     size=12, color=RGBColor(0x9A, 0xC1, 0xE5))
+text(s, Inches(0.9), Inches(6.12), Inches(11.6), Inches(0.9),
+     "Danya Özdil  ·  Hani Al-Shalal  ·  Sema Şahin\n"
+     "Yuşa Alperen Turak  ·  Emmanuel Alabi  ·  Ratib Mosleh",
+     size=13, color=RGBColor(0x9A, 0xC1, 0xE5))
 footer(s, 1)
 
 # ==========================================================================
@@ -232,36 +233,31 @@ header(s, "A controlled 2 × 2 design", "Method")
 text(s, Inches(0.55), Inches(1.7), Inches(12), Inches(0.5),
      "Everything held constant except the method: model, prompt, test set, seeds, decoding, evaluator.",
      size=17, color=GREY)
-# 2x2 grid
+# 2x2 grid — geometry matched to the hand-tuned deck (see dump_slide3)
 gx, gy = Inches(1.2), Inches(2.55)
+col_gap = Inches(5.6)          # second column x-offset
 cw, ch = Inches(4.6), Inches(1.35)
-box(s, gx, gy, Inches(5.6), Inches(0.5), fill=LIGHT)
-text(s, gx, gy+Inches(0.03), Inches(5.6), Inches(0.45), "No retrieval", size=13, bold=True, color=GREY, align=PP_ALIGN.CENTER)
-box(s, gx+Inches(5.6), gy, Inches(5.6), Inches(0.5), fill=LIGHT)
-text(s, gx+Inches(5.6), gy+Inches(0.03), Inches(5.6), Inches(0.45), "Top-5 retrieval", size=13, bold=True, color=GREY, align=PP_ALIGN.CENTER)
-# cols label
-for i, (label, color, sub) in enumerate([
-    ("1  Baseline", GREY, "question only"),
-    ("2  RAG", ACCENT, "question + 5 abstracts"),
-]):
-    pass
+box(s, gx, gy, col_gap, Inches(0.5), fill=LIGHT)
+text(s, gx, gy + Inches(0.03), col_gap, Inches(0.45), "No retrieval", size=13, bold=True, color=GREY, align=PP_ALIGN.CENTER)
+box(s, gx + col_gap, gy, col_gap, Inches(0.5), fill=LIGHT)
+text(s, gx + col_gap, gy + Inches(0.03), col_gap, Inches(0.45), "Top-5 retrieval", size=13, bold=True, color=GREY, align=PP_ALIGN.CENTER)
 # body cells row 1 (no fine-tune)
-box(s, gx, gy+Inches(0.55), cw, ch, fill=LIGHT, line=RGBColor(0xD0,0xD7,0xDE))
-text(s, gx, gy+Inches(0.7), cw, Inches(0.6), "1 · Baseline", size=20, bold=True, color=NAVY, align=PP_ALIGN.CENTER)
-text(s, gx, gy+Inches(1.3), cw, Inches(0.5), "question only", size=13, color=GREY, align=PP_ALIGN.CENTER)
-box(s, gx+Inches(5.6), gy+Inches(0.55), cw, ch, fill=LIGHT, line=RGBColor(0xD0,0xD7,0xDE))
-text(s, gx+Inches(5.6), gy+Inches(0.7), cw, Inches(0.6), "2 · RAG", size=20, bold=True, color=ACCENT, align=PP_ALIGN.CENTER)
-text(s, gx+Inches(5.6), gy+Inches(1.3), cw, Inches(0.5), "question + 5 abstracts", size=13, color=GREY, align=PP_ALIGN.CENTER)
+box(s, gx, gy + Inches(0.55), cw, ch, fill=LIGHT, line=RGBColor(0xD0, 0xD7, 0xDE))
+text(s, gx, gy + Inches(0.7), cw, Inches(0.6), "1 · Baseline", size=20, bold=True, color=NAVY, align=PP_ALIGN.CENTER)
+text(s, gx, gy + Inches(1.3), cw, Inches(0.5), "question only", size=13, color=GREY, align=PP_ALIGN.CENTER)
+box(s, gx + col_gap, gy + Inches(0.55), cw, ch, fill=LIGHT, line=RGBColor(0xD0, 0xD7, 0xDE))
+text(s, gx + col_gap, gy + Inches(0.7), cw, Inches(0.6), "2 · RAG", size=20, bold=True, color=ACCENT, align=PP_ALIGN.CENTER)
+text(s, gx + col_gap, gy + Inches(1.3), cw, Inches(0.5), "question + 5 abstracts", size=13, color=GREY, align=PP_ALIGN.CENTER)
 # row 2 (fine-tune)
-box(s, gx, gy+Inches(2.05), cw, ch, fill=LIGHT, line=RGBColor(0xD0,0xD7,0xDE))
-text(s, gx, gy+Inches(2.2), cw, Inches(0.6), "3 · LoRA", size=20, bold=True, color=NAVY, align=PP_ALIGN.CENTER)
-text(s, gx, gy+Inches(2.8), cw, Inches(0.5), "QLoRA fine-tuned, question only", size=13, color=GREY, align=PP_ALIGN.CENTER)
-box(s, gx+Inches(5.6), gy+Inches(2.05), cw, ch, fill=RGBColor(0xE8,0xF1,0xFA), line=ACCENT)
-text(s, gx+Inches(5.6), gy+Inches(2.2), cw, Inches(0.6), "4 · RAFT", size=20, bold=True, color=ACCENT, align=PP_ALIGN.CENTER)
-text(s, gx+Inches(5.6), gy+Inches(2.8), cw, Inches(0.5), "fine-tuned + retrieved abstracts", size=13, color=GREY, align=PP_ALIGN.CENTER)
-# row labels
-text(s, Inches(0.35), gy+Inches(0.7), Inches(0.9), Inches(0.5), "no\nFT", size=12, bold=True, color=GREY, align=PP_ALIGN.CENTER)
-text(s, Inches(0.35), gy+Inches(2.2), Inches(0.9), Inches(0.5), "FT", size=12, bold=True, color=GREY, align=PP_ALIGN.CENTER)
+box(s, gx, gy + Inches(2.05), cw, ch, fill=LIGHT, line=RGBColor(0xD0, 0xD7, 0xDE))
+text(s, gx, gy + Inches(2.2), cw, Inches(0.6), "3 · LoRA", size=20, bold=True, color=NAVY, align=PP_ALIGN.CENTER)
+text(s, gx, gy + Inches(2.8), cw, Inches(0.5), "QLoRA fine-tuned, question only", size=13, color=GREY, align=PP_ALIGN.CENTER)
+box(s, gx + col_gap, gy + Inches(2.05), cw, ch, fill=RGBColor(0xE8, 0xF1, 0xFA), line=ACCENT)
+text(s, gx + col_gap, gy + Inches(2.2), cw, Inches(0.6), "4 · RAFT", size=20, bold=True, color=ACCENT, align=PP_ALIGN.CENTER)
+text(s, gx + col_gap, gy + Inches(2.8), cw, Inches(0.5), "fine-tuned + retrieved abstracts", size=13, color=GREY, align=PP_ALIGN.CENTER)
+# row labels — aligned to the two body rows
+text(s, Inches(0.35), gy + Inches(0.7), Inches(0.9), Inches(0.5), "no\nFT", size=12, bold=True, color=GREY, align=PP_ALIGN.CENTER)
+text(s, Inches(0.35), gy + Inches(2.2), Inches(0.9), Inches(0.5), "FT", size=12, bold=True, color=GREY, align=PP_ALIGN.CENTER)
 footer(s, 3)
 
 # ==========================================================================
@@ -269,24 +265,30 @@ footer(s, 3)
 # ==========================================================================
 s = add_slide()
 header(s, "Data: PubMedQA, frozen and leak-free", "Method")
-# table-ish
+# table — aligned columns, numeric columns centred
 rows = [
     ("Split", "Source", "Size", "yes / no / maybe"),
     ("Test", "PQA-L (expert)", "500", "292 / 168 / 40"),
     ("Train", "PubMedQA, rebalanced", "2,500", "1,260 / 1,170 / 70"),
     ("Corpus", "PubMed abstracts", "10,000", "—"),
 ]
-ty = Inches(1.9)
-colx = [Inches(0.55), Inches(2.0), Inches(6.3), Inches(8.6)]
-colw = [Inches(1.4), Inches(4.2), Inches(2.2), Inches(4.2)]
+ty = Inches(1.95)
+row_h = Inches(0.62)
+# explicit column geometry: x-start and width for each of the 4 columns, summed to 12.2"
+colx = [Inches(0.55), Inches(2.05), Inches(6.55), Inches(8.85)]
+colw = [Inches(1.50), Inches(4.50), Inches(2.30), Inches(3.90)]
+# which columns are numeric / centre-aligned (Size and the label distribution)
+centre = [False, False, True, True]
 for ri, row in enumerate(rows):
+    y = ty + row_h * ri
     fill = NAVY if ri == 0 else (LIGHT if ri % 2 == 0 else WHITE)
-    box(s, Inches(0.55), ty+Inches(0.6*ri), Inches(12.2), Inches(0.6), fill=fill)
+    box(s, Inches(0.55), y, Inches(12.2), row_h, fill=fill)
     for ci, val in enumerate(row):
-        text(s, colx[ci], ty+Inches(0.6*ri)+Inches(0.1), colw[ci], Inches(0.45),
-             val, size=15 if ri else 15, bold=(ri == 0),
-             color=WHITE if ri == 0 else NAVY)
-bullets(s, Inches(0.55), Inches(4.7), Inches(12), Inches(2.0), [
+        text(s, colx[ci] + Inches(0.12), y + Inches(0.12), colw[ci] - Inches(0.24), Inches(0.4),
+             val, size=15, bold=(ri == 0),
+             color=WHITE if ri == 0 else NAVY,
+             align=PP_ALIGN.CENTER if centre[ci] else PP_ALIGN.LEFT)
+bullets(s, Inches(0.55), Inches(4.75), Inches(12), Inches(2.0), [
     "Zero PubMed-ID overlap between train and test (verified).",
     "Training set rebalanced: an initial PQA-A sample was 93% “yes” with no “maybe”.",
     "Only 2.8% of training labels are “maybe” vs. 8.0% in the test set — a challenge we return to.",
@@ -374,7 +376,7 @@ bullets(s, Inches(0.55), Inches(1.75), Inches(12), Inches(4.5), [
 ], size=17, gap=10)
 box(s, Inches(0.55), Inches(5.7), Inches(12.2), Inches(0.9), fill=RGBColor(0xFF,0xF8,0xC5))
 text(s, Inches(0.8), Inches(5.85), Inches(11.8), Inches(0.7),
-     "Honest reading: RAFT is the most accurate, but its edge over RAG on macro-F1 is within noise.",
+     "Honest reading: RAFT is the most accurate, but RAG's edge over RAFT on macro-F1 is within noise.",
      size=15, bold=True, color=AMBER)
 footer(s, 8)
 
@@ -383,20 +385,25 @@ footer(s, 8)
 # ==========================================================================
 s = add_slide()
 header(s, "Error analysis: retrieval is not the bottleneck", "Analysis")
-# 4 category cards
+# 4 category cards — symmetric row, equal gutters
 cats = [
     ("Format errors", "0", "in all four setups", GREEN),
     ("Retrieval miss", "6 / 5", "RAG / RAFT (out of 500)", ACCENT),
     ("Ignored context", "144 / 103", "RAG / RAFT — evidence present, still wrong", RED),
     ("Hallucination", "313 / 222", "baseline / LoRA (no context)", RED),
 ]
-cw3 = Inches(2.95); ch3 = Inches(1.7)
+left_margin = Inches(0.55)
+total_w = Inches(12.23)
+gutter = Inches(0.15)
+cw3 = (total_w - gutter * 3) / 4          # four equal cards spanning the content width
+ch3 = Inches(1.75)
 for i, (t, big, sub, c) in enumerate(cats):
-    x = Inches(0.55) + i * Inches(3.08)
+    x = left_margin + i * (cw3 + gutter)
     box(s, x, Inches(1.8), cw3, ch3, fill=LIGHT)
-    text(s, x, Inches(1.95), cw3, Inches(0.4), t, size=14, bold=True, color=GREY, align=PP_ALIGN.CENTER)
-    text(s, x, Inches(2.35), cw3, Inches(0.7), big, size=30, bold=True, color=c, align=PP_ALIGN.CENTER)
-    text(s, x+Inches(0.15), Inches(3.05), cw3-Inches(0.3), Inches(0.5), sub, size=10, color=GREY, align=PP_ALIGN.CENTER)
+    text(s, x, Inches(1.92), cw3, Inches(0.4), t, size=14, bold=True, color=GREY, align=PP_ALIGN.CENTER)
+    text(s, x, Inches(2.30), cw3, Inches(0.7), big, size=28, bold=True, color=c, align=PP_ALIGN.CENTER)
+    text(s, x + Inches(0.12), Inches(3.02), cw3 - Inches(0.24), Inches(0.5), sub,
+         size=10, color=GREY, align=PP_ALIGN.CENTER)
 bullets(s, Inches(0.55), Inches(3.9), Inches(12), Inches(2.6), [
     "Baseline hedges: 180 of its 313 errors are “maybe” where the answer is yes/no.",
     "With retrieval, only ~4–5% of errors are retrieval misses — the abstract is almost always there.",
