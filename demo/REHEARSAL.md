@@ -50,8 +50,8 @@ Target timing below = **13 minutes** (leaves 2 min buffer). Do not exceed 15.
 > difference is not significant. And LoRA never beat always-yes. We're honest about that."
 
 ### 6:00–7:00 · Error analysis (Slide 9)
-> "With retrieval, only ~1% of errors are retrieval misses — the abstract is almost always
-> there. The real failure is ignoring the evidence: 144 ignored-context errors for RAG."
+> "With retrieval, only ~4–5% of errors are retrieval misses (~4% for RAG, 4.6% for RAFT) —
+> the abstract is almost always there. The real failure is ignoring the evidence: 144 ignored-context errors for RAG."
 
 ### 7:00–7:15 · Transition to demo (Slide 10)
 > "Now let's look at it live."
@@ -66,7 +66,7 @@ Switch to the app. Walk these beats:
    - RAG tab → **YES**, ✅. Scroll the retrieved abstracts, point at the 🎯 **gold abstract**.
    - "This is the whole thesis in one click: the evidence was available, and retrieval used it."
 3. **Show the `maybe` problem — question `15388567`** ("Are sports medicine journals…"):
-   - Baseline → maybe/yes; RAG → maybe (❌); LoRA → yes (❌); **RAFT → no (✅)**.
+   - Baseline → **yes** (❌); RAG → maybe (❌); LoRA → yes (❌); **RAFT → no (✅)**.
    - "Only the fine-tuned-plus-retrieval model gets this one right — and notice LoRA
      never says maybe."
 4. **The takeaway:** scroll the four decisions at the bottom. "Best accuracy doesn't mean
@@ -104,8 +104,9 @@ Switch to the app. Walk these beats:
 | pubid | Question | Why it's good |
 |---|---|---|
 | `10922093` | open access endoscopy | baseline wrong, others right |
-| `15388567` | sports medicine journals | only RAFT right |
-| `19176401` / any | pick live from dropdown | shows it works on unseen picks |
+| `15388567` | sports medicine journals | only RAFT right (base yes, RAG maybe, LoRA yes) |
+| `21848798` | MiraLAX vs Golytely | only RAFT right (base no, RAG maybe, LoRA no) |
+| any | pick live from dropdown | shows it works on unseen picks |
 
 ---
 

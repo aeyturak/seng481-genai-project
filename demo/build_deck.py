@@ -399,7 +399,7 @@ for i, (t, big, sub, c) in enumerate(cats):
     text(s, x+Inches(0.15), Inches(3.05), cw3-Inches(0.3), Inches(0.5), sub, size=10, color=GREY, align=PP_ALIGN.CENTER)
 bullets(s, Inches(0.55), Inches(3.9), Inches(12), Inches(2.6), [
     "Baseline hedges: 180 of its 313 errors are “maybe” where the answer is yes/no.",
-    "With retrieval, only ~1% of errors are retrieval misses — the abstract is almost always there.",
+    "With retrieval, only ~4–5% of errors are retrieval misses — the abstract is almost always there.",
     "The dominant remaining error is ignored context: the model reads a side finding over the conclusion.",
 ], size=16, gap=8)
 footer(s, 9)
