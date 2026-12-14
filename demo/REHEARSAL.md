@@ -113,7 +113,7 @@ Switch to the app. Walk these beats:
 ## Likely questions & short answers
 
 - **"Do the answers generate live?"** → "The app shows our committed benchmark outputs and
-  real retrieval; the generation pipeline is in the notebooks (GPUs were Colab/Kaggle T4)."
+  real retrieval; the generation pipeline is in the notebooks (Colab and Kaggle T4 GPUs, plus Yuşa's laptop GPU for RAG)."
 - **"Why does RAFT lose on macro-F1?"** → "It over-predicts yes/no because 'maybe' is rare
   in training; macro-F1 weights 'maybe' equally, so it punishes that."
 - **"Why did LoRA lose to always-yes?"** → "It shifts the yes/no boundary and drops 'maybe';
