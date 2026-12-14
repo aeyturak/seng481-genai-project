@@ -1,4 +1,4 @@
-# Presentation Rehearsal Script — Team P06
+# Presentation Rehearsal Script — Team 30
 
 **SENG 481 · RAG vs. Fine-Tuning on PubMedQA**
 **Slot:** 10–15 minutes total, *most of it on the live demo*.

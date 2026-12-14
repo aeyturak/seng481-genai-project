@@ -158,7 +158,7 @@ def footer(slide, n):
     text(slide, Inches(11.9), Inches(7.05), Inches(1.2), Inches(0.35),
          f"{n} / 13", size=10, color=GREY, align=PP_ALIGN.RIGHT)
     text(slide, Inches(0.55), Inches(7.05), Inches(8), Inches(0.35),
-         "SENG 481 · Team P06 · RAG vs. Fine-Tuning on PubMedQA", size=9, color=GREY)
+         "SENG 481 · Team 30 · RAG vs. Fine-Tuning on PubMedQA", size=9, color=GREY)
 
 
 def kpi(slide, l, t, w, h, big, label, color):
@@ -192,7 +192,7 @@ text(s, Inches(0.9), Inches(4.55), Inches(11.6), Inches(0.6),
      "A controlled 2 × 2 benchmark of retrieval and parameter-efficient fine-tuning",
      size=18, color=RGBColor(0xC9, 0xD6, 0xE3))
 text(s, Inches(0.9), Inches(5.65), Inches(11.6), Inches(0.5),
-     "Team P06  ·  Ankara Science University  ·  December 2026",
+     "Team 30  ·  Ankara Science University  ·  December 2026",
      size=15, bold=True, color=WHITE)
 text(s, Inches(0.9), Inches(6.12), Inches(11.6), Inches(0.9),
      "Danya Özdil  ·  Hani Al-Shalal  ·  Sema Şahin\n"
@@ -492,7 +492,7 @@ box(s, Inches(0.9), Inches(5.5), Inches(11.5), Inches(0.06), fill=ACCENT)
 text(s, Inches(0.9), Inches(5.75), Inches(11.6), Inches(0.8),
      "Thank you — questions welcome.", size=24, bold=True, color=WHITE)
 text(s, Inches(0.9), Inches(6.5), Inches(11.6), Inches(0.5),
-     "Team P06  ·  github.com/aeyturak/seng481-genai-project",
+     "Team 30  ·  github.com/aeyturak/seng481-genai-project",
      size=12, color=RGBColor(0x9A,0xC1,0xE5))
 footer(s, 13)
 
